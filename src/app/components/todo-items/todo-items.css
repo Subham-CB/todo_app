@@ -1,0 +1,71 @@
+.todos__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.2s ease;
+}
+
+/* Remove border from the very last item */
+.todos__item:last-child {
+  border-bottom: none;
+}
+
+/* Subtle hover effect for interactivity */
+.todos__item:hover {
+  background-color: #f8fafc;
+}
+
+/* Modernized Checkbox Styling */
+.todos__item input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Checkbox Hover State */
+.todos__item input[type="checkbox"]:hover {
+  border-color: #94a3b8;
+}
+
+/* Checkbox Checked State Engine */
+.todos__item input[type="checkbox"]:checked {
+  background-color: #6366f1; /* Modern Indigo */
+  border-color: #6366f1;
+}
+
+/* Pure CSS Checkmark inside the custom checkbox */
+.todos__item input[type="checkbox"]:checked::before {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid white;
+  border-bottom: 2px solid white;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+/* Accessible & Clickable Label Style */
+.todos__item label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  user-select: none;
+  flex-grow: 1;
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+/* Visual feedback: Cross out label text when the checkbox next to it is checked */
+.todos__item input[type="checkbox"]:checked + label {
+  color: #94a3b8;
+  text-decoration: line-through;
+}
